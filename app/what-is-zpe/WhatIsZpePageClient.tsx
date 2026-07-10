@@ -6,6 +6,8 @@ import { motion, useReducedMotion } from 'motion/react';
 import { HelpCircle, ChevronRight, CornerDownRight, ShieldAlert, Waves, Info } from 'lucide-react';
 import { useTheme } from '@/components/ThemeContext';
 import AmbientBackground from '@/components/AmbientBackground';
+import SocialShare from '@/components/SocialShare';
+import ZpeLogo from '@/components/ZpeLogo';
 
 export default function WhatIsZpePage() {
   const { theme, isMounted, themeClass, accentClass } = useTheme();
@@ -31,6 +33,39 @@ export default function WhatIsZpePage() {
     ],
   };
 
+  const webPageSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    '@id': 'https://izpe.com/what-is-zpe#webpage',
+    'url': 'https://izpe.com/what-is-zpe',
+    'name': 'What Is Zero-Point Energy? Core Quantum Theory - IZPE',
+    'description': 'A comprehensive exploration of the Heisenberg Uncertainty Principle, zero-temperature ground states, and quantum vacuum fluctuations.',
+  };
+
+  const articleSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    'headline': 'What Is Zero-Point Energy? Quantum Vacuum Physics Explained',
+    'description': 'To understand zero-point energy, we must enter the subatomic world, where absolute stillness is mathematically outlawed by the universe.',
+    'image': 'https://izpe.com/og-image.jpg',
+    'author': {
+      '@type': 'Organization',
+      'name': 'IZPE',
+      'url': 'https://izpe.com'
+    },
+    'publisher': {
+      '@type': 'Organization',
+      'name': 'Institute for Zero-Point Energy',
+      'logo': {
+        '@type': 'ImageObject',
+        'url': 'https://izpe.com/icon.jpg'
+      }
+    },
+    'datePublished': '2026-01-01T00:00:00Z',
+    'dateModified': '2026-07-09T00:00:00Z',
+    'mainEntityOfPage': 'https://izpe.com/what-is-zpe'
+  };
+
   // Coordinates for the energy levels based on whether it is classical or quantum
   const energyLevels = [
     { label: 'n = 3 (3rd Excitation)', quantumVal: 50, classicalVal: 90, formula: 'E = 7/2 ħω' },
@@ -44,6 +79,14 @@ export default function WhatIsZpePage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
       />
 
       <div 
@@ -68,8 +111,9 @@ export default function WhatIsZpePage() {
         {/* Header Block */}
         <section className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-12 z-10">
           <div className="text-center max-w-3xl mx-auto">
-            <span className="text-xs font-mono font-bold text-teal-600 dark:text-teal-400 uppercase tracking-widest bg-teal-500/10 px-3 py-1 rounded-full inline-block mb-3">
-              Core Physics
+            <span className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-teal-600 dark:text-teal-400 uppercase tracking-widest bg-teal-500/10 px-3.5 py-1 rounded-full mb-3">
+              <ZpeLogo className="w-3.5 h-3.5 text-teal-500" />
+              <span>Core Physics</span>
             </span>
             <h1 className={`text-3xl sm:text-4xl md:text-5xl font-sans font-bold tracking-tight mb-4 ${
               isMounted ? themeClass.textPrimary : 'text-[#1C1613]'
@@ -81,6 +125,15 @@ export default function WhatIsZpePage() {
             }`}>
               To understand zero-point energy, we must enter the subatomic world, where absolute stillness is mathematically outlawed by the universe.
             </p>
+
+            <div className="mt-5 flex justify-center">
+              <SocialShare 
+                title="What Is Zero-Point Energy? Core Physics"
+                description="To understand zero-point energy, we must enter the subatomic world, where absolute stillness is mathematically outlawed by the universe."
+                align="center"
+                size="sm"
+              />
+            </div>
           </div>
         </section>
 

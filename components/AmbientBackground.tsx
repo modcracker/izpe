@@ -2,6 +2,7 @@
 
 import * as React from 'react';
 import { useTheme } from './ThemeContext';
+import ZpeLogo from './ZpeLogo';
 
 interface AmbientBackgroundProps {
   seed?: string;
@@ -37,6 +38,25 @@ export default function AmbientBackground({}: AmbientBackgroundProps = {}) {
             : 'radial-gradient(circle at 50% 20%, rgba(217, 119, 6, 0.03) 0%, rgba(0, 0, 0, 0) 80%)'
         }}
       />
+
+      {/* Giant, atmospheric custom quantum logo watermarks to ground the branding */}
+      <div 
+        className="absolute -right-32 -top-32 w-[500px] h-[500px] lg:w-[700px] lg:h-[700px] pointer-events-none opacity-[0.025] dark:opacity-[0.04] transition-all duration-1000"
+        style={{
+          transform: 'rotate(15deg)',
+        }}
+      >
+        <ZpeLogo className="w-full h-full" />
+      </div>
+
+      <div 
+        className="absolute -left-40 -bottom-40 w-[400px] h-[400px] lg:w-[550px] lg:h-[550px] pointer-events-none opacity-[0.015] dark:opacity-[0.025] transition-all duration-1000"
+        style={{
+          transform: 'rotate(-20deg)',
+        }}
+      >
+        <ZpeLogo className="w-full h-full" />
+      </div>
     </div>
   );
 }

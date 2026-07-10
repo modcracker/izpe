@@ -6,6 +6,7 @@ import { Search, ChevronDown, ChevronUp, BookOpen, RotateCcw, X } from 'lucide-r
 import { useTheme } from '@/components/ThemeContext';
 import AmbientBackground from '@/components/AmbientBackground';
 import SafeImage from '@/components/SafeImage';
+import ZpeLogo from '@/components/ZpeLogo';
 
 interface GlossaryTerm {
   term: string;
@@ -169,8 +170,9 @@ export default function GlossaryPage() {
         {/* Header Grid Section */}
         <section className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-12 z-10 text-center">
           <div className="max-w-3xl mx-auto">
-            <span className="text-xs font-mono font-bold text-teal-600 dark:text-teal-400 uppercase tracking-widest bg-teal-500/10 px-3 py-1 rounded-full inline-block mb-3">
-              Education Engine
+            <span className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-teal-600 dark:text-teal-400 uppercase tracking-widest bg-teal-500/10 px-3.5 py-1 rounded-full mb-3">
+              <ZpeLogo className="w-3.5 h-3.5 text-teal-500" />
+              <span>Education Engine</span>
             </span>
             <h1 className={`text-3xl sm:text-4xl md:text-5xl font-sans font-bold tracking-tight mb-4 ${
               isMounted ? themeClass.textPrimary : 'text-[#1C1613]'

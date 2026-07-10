@@ -7,6 +7,7 @@ import { Activity, ChevronRight, Sliders, Info, Bookmark } from 'lucide-react';
 import { useTheme } from '@/components/ThemeContext';
 import AmbientBackground from '@/components/AmbientBackground';
 import SafeImage from '@/components/SafeImage';
+import SocialShare from '@/components/SocialShare';
 
 export default function CasimirEffectPage() {
   const { theme, isMounted, themeClass, accentClass } = useTheme();
@@ -46,6 +47,30 @@ export default function CasimirEffectPage() {
     }
   };
 
+  const articleSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    'headline': 'Is Vacuum Energy Real? The Casimir Effect',
+    'description': 'Interactive simulation and educational analysis of the Casimir Effect predicted in 1948 by Hendrik Casimir and measured in high precision laboratories.',
+    'image': 'https://izpe.com/og-image.jpg',
+    'author': {
+      '@type': 'Organization',
+      'name': 'IZPE',
+      'url': 'https://izpe.com'
+    },
+    'publisher': {
+      '@type': 'Organization',
+      'name': 'Institute for Zero-Point Energy',
+      'logo': {
+        '@type': 'ImageObject',
+        'url': 'https://izpe.com/icon.jpg'
+      }
+    },
+    'datePublished': '2026-01-01T00:00:00Z',
+    'dateModified': '2026-07-09T00:00:00Z',
+    'mainEntityOfPage': 'https://izpe.com/casimir-effect'
+  };
+
   // Safe illustrative calculation representing F ∝ 1/d^4
   // Let distance range from 25 to 120
   // Scaling constant chosen so force is around 250.00 at min distance (25) and near 0.40 at max distance (120)
@@ -64,6 +89,10 @@ export default function CasimirEffectPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
       />
 
       <div 
@@ -101,6 +130,15 @@ export default function CasimirEffectPage() {
             }`}>
               If empty space is overflowing with infinite quantum fluctuational oscillations, how can we possibly prove it? The answer lies in two parallel uncharged plates.
             </p>
+
+            <div className="mt-5 flex justify-center">
+              <SocialShare 
+                title="Is Vacuum Energy Real? The Casimir Effect"
+                description="If empty space is overflowing with infinite quantum fluctuational oscillations, how can we possibly prove it? The answer lies in two parallel uncharged plates."
+                align="center"
+                size="sm"
+              />
+            </div>
           </div>
         </section>
 

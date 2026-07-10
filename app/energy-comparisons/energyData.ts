@@ -277,5 +277,215 @@ export const ENERGY_DETAILS: Record<string, EnergyTypeData> = {
         a: 'Generally no. Under standard relativistic frames, uniform vacuum states do not exert friction on objects moving at constant velocities (it is a non-dispersive ground state). However, rotating or accelerating materials can experience a subatomic drag called "Quantum Friction," but this friction consumes the objects kinetic energy rather than adding power.'
       }
     ]
+  },
+  gravitational: {
+    id: 'gravitational',
+    name: 'Gravitational Potential',
+    symbol: 'E_p = mgh',
+    formula: 'E_p = m · g · h',
+    formulaLabel: 'Gravitational potential energy is the product of mass m, gravitational acceleration g, and height h',
+    title: 'Spacetime Curvature Wells vs Ground State Quantum Fields',
+    description: 'Gravitational potential energy is the energy stored in an object due to its position within a gravitational field. According to General Relativity, massive bodies warp the fabric of spacetime, creating gravitational wells. Raising a mass within this warp stores potential energy, which converts to kinetic energy upon release.',
+    carrier: 'Spacetime metric tensors (gravity/gravitons)',
+    carrierDesc: 'The geometric structure of the local spacetime manifold, theoretically mediated by spin-2 gauge bosons (gravitons) in quantum gravity.',
+    density: 'Varies by celestial body proximity (e.g., Earth surface g ≈ 9.81 m/s²)',
+    densityDesc: 'Depends on the local mass density distribution of nearby astronomical bodies.',
+    harnessMethod: 'Dam turbines, pendulum weights, and mechanical storage',
+    harnessDesc: 'Harnessed by allowing massive water flows or weights to drop, converting potential energy into mechanical torque.',
+    zpeContrast: 'Gravitational potential energy is a macroscopic, position-dependent energy that requires a mass gradient within warped spacetime. Zero-Point Energy (ZPE), conversely, is a spatial baseline that does not require matter or position. It is present in flat, empty spacetime at the exact same density as in highly warped spaces, meaning it is not stored in height differentials and has no gravity slope to descend.',
+    interactiveZpeContrast: 'Consider gravity as a steep, grassy slide; an object at the top (high potential) naturally rolls down to the bottom (low potential), yielding work. Zero-point energy is the atomic vibration of the slide\'s plastic material itself. The object on the slide can slide down (gravity), but it cannot harvest the trembling plastic atoms of the slide (ZPE) to slide any faster, because those atoms are already at their lowest possible shivering temperature.',
+    thermoStatus: 'Fully compliant with Newtonian mechanics and general relativity. Potential energy is restored only when an equivalent external force performs mechanical work to lift the mass back up, ensuring no overunity gain.',
+    keyDifferences: [
+      {
+        title: 'Gradient vs Uniformity',
+        description: 'Gravitational potential energy is strictly dependent on vertical spatial coordinates and mass displacement. ZPE is completely uniform, isotropic, and constant throughout space.'
+      },
+      {
+        title: 'Matter Requirement',
+        description: 'Gravity requires massive matter bodies to create potential wells. ZPE persists in a pure vacuum with no physical matter particles present.'
+      },
+      {
+        title: 'Relative Reference',
+        description: 'Potential energy is relative to an arbitrary height baseline ($h = 0$). ZPE represents an absolute, irreducible quantum physical energy floor.'
+      }
+    ],
+    faqs: [
+      {
+        q: 'Can we use zero point energy to counteract gravity and create anti-gravity levitation?',
+        a: 'No. While theoretical models like the Casimir effect produce microscopic repulsive forces under very specific nanoscale geometries, they are not an anti-gravity shield. To alter the macroscopic gravitational metric, one would require negative mass-energy density, which ZPE ground states do not provide in a controllable macroscopic form.'
+      },
+      {
+        q: 'Does zero-point energy contribute to the gravitational pull of empty space?',
+        a: 'This is the famous Cosmological Constant Problem. If we calculate the gravitational attraction of ZPE vacuum density using quantum field theory, it is $10^{120}$ times larger than what we observe. In reality, the observed vacuum energy density is incredibly tiny, suggesting that most of the ZPE gravity cancels out or is renormalized by mechanisms we do not yet fully understand.'
+      }
+    ]
+  },
+  geothermal: {
+    id: 'geothermal',
+    name: 'Geothermal Energy',
+    symbol: 'Q = m c ΔT',
+    formula: 'Q = m · c · ΔT',
+    formulaLabel: 'Geothermal heat transfer is the product of mass m, specific heat capacity c, and temperature difference ΔT',
+    title: 'Subsurface Planetary Heat vs Uniform Vacuum baseline',
+    description: 'Geothermal energy is the thermal energy generated and stored in the Earth\'s core, mantle, and crust. It originates from the primordial heat of planetary formation (20%) and the continuous radioactive decay of isotopes such as Uranium, Thorium, and Potassium in the lithosphere (80%). This heat migrates outward to warm subsurface aquifers.',
+    carrier: 'Subsurface thermal currents and magma',
+    carrierDesc: 'Conductive rock heat transfer and convective circulation of superheated water, steam, or liquid magma.',
+    density: 'Continental crust average geothermal heat flux ~ 0.065 W/m²',
+    densityDesc: 'Extremely dense near tectonic boundaries, volcanoes, and volcanic hot spots, but very low in stable continental interiors.',
+    harnessMethod: 'Steam production, flash steam turbines, and binary cycle pumps',
+    harnessDesc: 'Drilling deep wells to draw up high-pressure steam or water, which is expanded through mechanical turbines to generate electricity.',
+    zpeContrast: 'Geothermal energy is standard thermal heat originating from physical planetary mass, hot materials, and radioactive decay. This heat can transfer from high temperature subterranean reserves into cold atmosphere reservoirs, producing work. In contrast, Zero-Point Energy does not decay, does not radiate as thermal heat, and is not warmer than its surroundings. It has no temperature profile ($T = 0$) and cannot transfer thermal energy to the crust or ocean because it is already in thermodynamic equilibrium with absolute zero.',
+    interactiveZpeContrast: 'Think of geothermal energy as a steaming kettle sitting on a stove (the Earth\'s mantle). You can capture the escaping steam to turn a small paper wheel. Zero-Point Energy is the static background air pressure of the entire room containing the stove. You can spin the wheel with the steam because it moves in a specific path into cold air, but you cannot spin the wheel with the room\'s static air pressure because it pushes equally on all sides of the paper blade.',
+    thermoStatus: 'Strictly bound by Carnot efficiency limits. The maximum mechanical work extractable from geothermal fluid depends on the temperature difference between the deep well ($T_h$) and the surface cooling tower ($T_c$).',
+    keyDifferences: [
+      {
+        title: 'Finite Planetary Heat',
+        description: 'Geothermal is a finite, local resource that cools down if heat is extracted faster than radioactive decay replenishes it. ZPE is constant, infinite in spatial extent, and unaffected by local extraction.'
+      },
+      {
+        title: 'Carnot Efficiency Constraints',
+        description: 'Geothermal power plants are limited by standard heat-engine efficiency formulas. ZPE has no thermal gradient, meaning its Carnot efficiency is mathematically zero.'
+      },
+      {
+        title: 'Chemical & Corrosive Elements',
+        description: 'Geothermal fluids contain heavy mineral salts, silica, and corrosive gases ($H_2S$, $CO_2$). ZPE is clean, non-material, and has no chemical footprint.'
+      }
+    ],
+    faqs: [
+      {
+        q: 'Could we drill a hole into empty space to harvest zero-point energy instead of geothermal heat?',
+        a: 'No. Deep space contains no thermal heat gradient. If you open a chamber to the vacuum of space, you only experience radiative cooling. The zero-point energy is present in that vacuum, but it is not a "hot" substance and will not flow down a pipe to run a turbine.'
+      },
+      {
+        q: 'Does geothermal heat decay eventually affect the zero-point energy?',
+        a: 'No. Geothermal heat decay is nuclear and thermal, which dissipates into blackbody infrared radiation. The zero-point energy is the permanent ground-state of the quantum fields and remains completely unaffected by planetary thermal cooling.'
+      }
+    ]
+  },
+  hydroelectric: {
+    id: 'hydroelectric',
+    name: 'Hydroelectric Energy',
+    symbol: 'P = ηρgQh',
+    formula: 'P = η · ρ · g · Q · h',
+    formulaLabel: 'Hydroelectric power is turbine efficiency η times water density ρ times gravity acceleration g times flow rate Q times height h',
+    title: 'Fluid Dynamic Kinetic Flow vs Isotropic Field Equilibria',
+    description: 'Hydroelectric energy is a form of mechanical energy harvested from the kinetic movement of water. Driven by the planetary solar water cycle, evaporation lifts water, and gravity precipitates it into elevated basins. Reservoirs channel this water downward, converting potential height energy into high-velocity kinetic fluid flow.',
+    carrier: 'Bulk liquid water molecules (H₂O)',
+    carrierDesc: 'Coherent molecular flows carrying mass, momentum, and pressure gradients through a physical channel.',
+    density: 'High localized pressure (e.g., ~ 1 MPa at 100 meters depth)',
+    densityDesc: 'Directly proportional to the depth of the water column and the volumetric flow rate.',
+    harnessMethod: 'Francis, Kaplan, or Pelton water turbines',
+    harnessDesc: 'Channelling fast fluid jets through shaped turbine blades, which translate fluid momentum into rotor shaft torque.',
+    zpeContrast: 'Hydroelectric energy relies on a massive fluid medium (liquid water) circulating through a gravity gradient. Zero-Point Energy, in contrast, exists in a vacuum with no fluid molecules. ZPE does not flow in response to gravity, nor does it gather in high-altitude reservoirs. It is a static, isotropic background state of quantum fields. There is no "virtual fluid flow" or quantum pressure head that can be funneled through a turbine.',
+    interactiveZpeContrast: 'Think of hydroelectricity as a waterfall crashing down a mountain, spinning a wooden wheel. Zero-Point Energy is the moisture content of the damp mountain rocks. You can spin the wheel with the falling water because it has localized kinetic flow. However, you cannot spin the wheel using the static moisture inside the rocks, even though the total molecular water content of the mountain is enormous, because that moisture has no fluid motion or height drop.',
+    thermoStatus: 'Fully compliant with Bernoulli\'s principle and energy conservation. The electric energy generated is strictly less than the gravitational potential energy lost by the falling water, due to drag and turbine friction.',
+    keyDifferences: [
+      {
+        title: 'Macroscopic Fluid Mass',
+        description: 'Hydroelectric relies on heavy physical molecules ($H_2O$) moving in bulk. ZPE is composed of virtual particle-field perturbations without rest-mass displacement.'
+      },
+      {
+        title: 'Solar Water Cycle Source',
+        description: 'Hydroelectricity is actually a form of indirect solar energy, driven by solar evaporation. ZPE is self-contained and completely independent of any external stars.'
+      },
+      {
+        title: 'Vulnerability to Drought',
+        description: 'Hydroelectric output drops during dry seasons or climate shifts. ZPE is perfectly invariant, unaffected by weather, seasons, or cosmic eras.'
+      }
+    ],
+    faqs: [
+      {
+        q: 'Can we create a "quantum fluid" turbine to capture a zero-point energy flow?',
+        a: 'No. Quantum fluids like superfluid Helium-4 or Bose-Einstein condensates can flow with zero viscosity, but they still obey the laws of thermodynamics. They do not generate energy from nothing; to establish a flow, an external mechanical pressure or thermal gradient must be applied.'
+      },
+      {
+        q: 'Does water possess zero-point energy inside its bonds?',
+        a: 'Yes. The hydrogen and oxygen atoms in a water molecule are constantly shivering due to zero-point vibrational energy (ZPVE). This prevents the bonds from freezing solid even at absolute zero, but this motion is locked in the ground-state and cannot be channeled to run external machinery.'
+      }
+    ]
+  },
+  fusion: {
+    id: 'fusion',
+    name: 'Nuclear Fusion',
+    symbol: 'E_f = Δm c²',
+    formula: 'E_f = Δm · c²',
+    formulaLabel: 'Fusion energy is mass-defect Δm converted to energy via light speed squared c² during light nucleus binding',
+    title: 'Light Nuclei Coalescence vs Spacetime Field Oscillations',
+    description: 'Nuclear fusion is the process where two light atomic nuclei merge into a single heavier nucleus. This reaction releases enormous kinetic energy because the mass of the resulting helium is slightly less than the combined mass of the original hydrogen isotopes, converting the difference directly into high-speed neutrons and alpha particles.',
+    carrier: 'High-speed neutrons, alpha particles, and helium cores',
+    carrierDesc: 'Highly energetic subatomic debris expelled from fusion mergers, carrying massive kinetic energy.',
+    density: 'Deuterium-Tritium reaction density ~ 340,000,000 MJ/kg',
+    densityDesc: 'The highest energy density of any physical fuel source on Earth, matching the core power of stars.',
+    harnessMethod: 'Magnetic confinement (Tokamak) and Inertial confinement (laser ignition)',
+    harnessDesc: 'Confinement of high-temperature plasma to trigger self-sustaining thermonuclear chains, capturing heat in blanket walls.',
+    zpeContrast: 'Nuclear fusion is a thermal reaction requiring extreme temperatures to force physical nuclei to merge. Zero-Point Energy, conversely, is a cold, static, non-thermal ground-state of fields. While fusion releases energy by converting nuclear mass defect, ZPE does not change mass, has no nuclei to fuse, and is completely active at absolute zero temperature. ZPE is the background vacuum within which the fusion plasma is suspended.',
+    interactiveZpeContrast: 'Think of fusion as clapping two highly reactive magnets together with extreme force, releasing a massive spark. Zero-Point Energy is the microscopic, cold background hum of the room\'s lighting. The magnetic clash (fusion) is a violent, localized event that produces intense heat, while the background hum (ZPE) is an ambient, quiet, and uniform state that cannot be sparked or merged because it has no separate parts to fuse.',
+    thermoStatus: 'Governed by the Lawson Criterion and relativistic mass-energy equivalence. Fusion reactions only release net energy because the binding energy curve peaks around Iron-56, making fusion of light elements highly exothermic.',
+    keyDifferences: [
+      {
+        title: 'Coulomb Barrier vs Vacuum Baseline',
+        description: 'Fusion requires overcoming the immense electrostatic repulsion of nuclei. ZPE exists freely as a baseline with no barriers or thresholds to cross.'
+      },
+      {
+        title: 'Extreme Temperatures',
+        description: 'Fusion is a thermonuclear reaction requiring millions of degrees. ZPE is fully active in complete, freezing cosmic cold at absolute zero.'
+      },
+      {
+        title: 'Fuel Material Consumption',
+        description: 'Fusion consumes deuterium and tritium isotopes, leaving helium as clean ash. ZPE has no fuel material and is completely non-consumable.'
+      }
+    ],
+    faqs: [
+      {
+        q: 'Can zero-point energy be used to ignite nuclear fusion without lasers?',
+        a: 'No. To ignite fusion, nuclei must be brought to within $10^{-15}$ meters of each other, which requires tremendous kinetic pressure to overcome the Coulomb barrier. Zero-point fluctuations in the vacuum do not exert a strong enough coherent, directional compression force to assist in crushing fusion fuel.'
+      },
+      {
+        q: 'Does quantum tunneling in fusion involve zero-point energy?',
+        a: 'Yes, in a subtle way. Quantum tunneling—the physical mechanism that allows fusion to occur at lower temperatures than classically expected—is a direct consequence of the wave-like nature of subatomic particles. This wave-like uncertainty is governed by the same Planck constant ($h$) that determines the zero-point energy.'
+      }
+    ]
+  },
+  sound: {
+    id: 'sound',
+    name: 'Acoustic Energy',
+    symbol: 'I = p² / (ρ v_s)',
+    formula: 'I = p² / (ρ · v_s)',
+    formulaLabel: 'Sound wave intensity is acoustic pressure p squared divided by medium density ρ times sound speed v_s',
+    title: 'Coherent Elastic Waves vs Chaotic Virtual Quantum Fluctuations',
+    description: 'Acoustic (sound) energy is a form of mechanical energy that propagates as a longitudinal, compressive wave through an elastic medium. It is created by a vibrating source that causes local cycles of compression and rarefaction in the medium\'s atoms. Sound cannot travel through a vacuum.',
+    carrier: 'Medium atoms/molecules (e.g., air, water)',
+    carrierDesc: 'Physical particles in an elastic medium vibrating in a synchronized, directional, wave-like pattern.',
+    density: 'Typical conversational sound intensity ~ 10⁻⁶ W/m² (60 dB)',
+    densityDesc: 'Extremely low energy density; even extremely loud sounds represent tiny fractions of mechanical power.',
+    harnessMethod: 'Microphone diaphragms and piezoelectric transducers',
+    harnessDesc: 'Using the pressure waves of sound to physically flex a thin membrane or squeeze a crystal, generating micro-currents.',
+    zpeContrast: 'Sound energy requires a physical medium and is a coherent wave of actual atomic compression. Sound cannot exist in a vacuum. In stark contrast, Zero-Point Energy is a property of the vacuum itself and does not require any atomic medium. Sound is a macroscopic, collective disturbance of atoms, whereas ZPE is a subatomic, quantum field fluctuation on the Planck scale. While sound waves die out in silence, ZPE is permanent and indestructible.',
+    interactiveZpeContrast: 'Think of sound as a crowd of people doing "the wave" in a stadium. Zero-Point Energy is the individual breathing of each person while they are sitting completely still in their seats. You can easily hear "the wave" (sound) because it is a synchronized, collective movement. However, you cannot use the quiet, static breathing of the crowd (ZPE) to create a giant wave because each person is breathing independently in their own place with no collective coordination.',
+    thermoStatus: 'Fully compliant with acoustic conservation laws. The acoustic power of a sound wave is strictly limited by the mechanical work performed by the vibrating source, and decays over distance due to thermal dissipation.',
+    keyDifferences: [
+      {
+        title: 'Medium Requirement',
+        description: 'Sound requires an elastic material medium and is completely absent in a vacuum. ZPE is a property of empty space itself.'
+      },
+      {
+        title: 'Longitudinal Compression',
+        description: 'Sound propagates through physical atomic compression (pushing atoms together). ZPE fluctuations are quantum field excitations that do not compress physical matter.'
+      },
+      {
+        title: 'Energy Density Scale',
+        description: 'Acoustic energy is incredibly sparse and weak in everyday life. ZPE density, although unextractable, is theoretically immense on the Planck scale.'
+      }
+    ],
+    faqs: [
+      {
+        q: 'Can we convert zero-point vacuum energy into sound waves we can hear?',
+        a: 'No. Zero-point fluctuations are random, incoherent, and occur at incredibly high quantum frequencies. They do not possess a coordinated macroscopic wave pattern that could vibrate air molecules to produce audible sound.'
+      },
+      {
+        q: 'Do solid materials have zero-point sound waves?',
+        a: 'Yes, these are called Zero-Point Phonons. In a crystal lattice, the atoms cannot stop vibrating even at absolute zero. These irreducible vibrations are quantized as zero-point acoustic phonons. While they represent a real physical limit, they are in the ground state and cannot be used to generate electricity.'
+      }
+    ]
   }
 };

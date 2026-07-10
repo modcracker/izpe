@@ -17,7 +17,10 @@ import {
   Activity, 
   Compass, 
   Flame, 
-  Waves
+  Waves,
+  Globe,
+  Volume2,
+  Droplets
 } from 'lucide-react';
 import { useTheme } from '@/components/ThemeContext';
 import AmbientBackground from '@/components/AmbientBackground';
@@ -86,6 +89,51 @@ const COMPARISON_ENERGIES: EnergyOption[] = [
     colorClass: 'text-indigo-500 dark:text-indigo-400 bg-indigo-500/10 dark:bg-indigo-400/10',
     formula: 'E_k = ¹/₂ m v²',
     zpeContrastBrief: 'Kinetic energy changes under coordinate boosts (frame relative). ZPE is Lorentz-invariant—it looks identical in all frames.'
+  },
+  {
+    id: 'gravitational',
+    name: 'Gravitational Energy',
+    shortDesc: 'Potential mechanical energy stored in a mass position within curved spacetime.',
+    icon: Globe,
+    colorClass: 'text-teal-500 dark:text-teal-400 bg-teal-500/10 dark:bg-teal-400/10',
+    formula: 'E_p = mgh',
+    zpeContrastBrief: 'Gravity potential requires position gradients in matter-warped space. ZPE is uniform, flat, and present in pure vaccum.'
+  },
+  {
+    id: 'geothermal',
+    name: 'Geothermal Energy',
+    shortDesc: 'Subsurface planetary thermal energy originating from primordial heat and isotope decay.',
+    icon: Thermometer,
+    colorClass: 'text-orange-500 dark:text-orange-400 bg-orange-500/10 dark:bg-orange-400/10',
+    formula: 'Q = m c ΔT',
+    zpeContrastBrief: 'Geothermal runs on finite geological hot-to-cold thermal gradients. ZPE has no thermal gradient and remains active at 0 K.'
+  },
+  {
+    id: 'hydroelectric',
+    name: 'Hydroelectric Energy',
+    shortDesc: 'Fluid dynamic kinetic water mass motion driven by solar evaporation and gravity.',
+    icon: Droplets,
+    colorClass: 'text-cyan-500 dark:text-cyan-400 bg-cyan-500/10 dark:bg-cyan-400/10',
+    formula: 'P = ηρgQh',
+    zpeContrastBrief: 'Hydroelectric is a bulk macroscopic molecular water flux. ZPE is a subatomic, non-material quantum wave background state.'
+  },
+  {
+    id: 'fusion',
+    name: 'Nuclear Fusion',
+    shortDesc: 'Thermonuclear merger of light atomic nuclei releasing huge binding mass-defect energy.',
+    icon: Flame,
+    colorClass: 'text-red-500 dark:text-red-400 bg-red-500/10 dark:bg-red-400/10',
+    formula: 'E_f = Δm c²',
+    zpeContrastBrief: 'Fusion is a high-temperature atomic binding process. ZPE is a non-thermal, cold quantum baseline of empty spacetime.'
+  },
+  {
+    id: 'sound',
+    name: 'Acoustic Energy',
+    shortDesc: 'Elastic mechanical compression waves propagating through physical atomic mediums.',
+    icon: Volume2,
+    colorClass: 'text-violet-500 dark:text-violet-400 bg-violet-500/10 dark:bg-violet-400/10',
+    formula: 'I = p² / (ρ v_s)',
+    zpeContrastBrief: 'Sound is a collective wave of atomic compression that cannot traverse vacuum. ZPE is a property of the vacuum itself.'
   }
 ];
 

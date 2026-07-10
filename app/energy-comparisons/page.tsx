@@ -1,5 +1,10 @@
 import type { Metadata } from 'next';
-import EnergyComparisonsPageClient from './EnergyComparisonsPageClient';
+import dynamic from 'next/dynamic';
+import { ComparisonsSkeleton } from '@/components/SkeletonLoader';
+
+const EnergyComparisonsPageClient = dynamic(() => import('./EnergyComparisonsPageClient'), {
+  loading: () => <ComparisonsSkeleton />,
+});
 
 export const metadata: Metadata = {
   title: 'Quantum Energy Comparisons & Zero-Point Physics Index',

@@ -6,6 +6,7 @@ import { ShieldAlert, CheckCircle, AlertTriangle, ChevronRight, Waves, BookOpen 
 import { useTheme } from '@/components/ThemeContext';
 import AmbientBackground from '@/components/AmbientBackground';
 import SafeImage from '@/components/SafeImage';
+import SocialShare from '@/components/SocialShare';
 
 interface ClaimPair {
   id: number;
@@ -67,6 +68,30 @@ export default function FreeEnergyMythPage() {
     'breadcrumb': { '@id': 'https://izpe.com/free-energy-myth#breadcrumb' }
   };
 
+  const articleSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    'headline': 'Skepticism and Physics: The "Free Energy" Myth',
+    'description': 'Why zero-point ground state energy cannot perform net thermodynamic work. Deconstructing overunity perpetual claims using physics.',
+    'image': 'https://izpe.com/og-image.jpg',
+    'author': {
+      '@type': 'Organization',
+      'name': 'IZPE',
+      'url': 'https://izpe.com'
+    },
+    'publisher': {
+      '@type': 'Organization',
+      'name': 'Institute for Zero-Point Energy',
+      'logo': {
+        '@type': 'ImageObject',
+        'url': 'https://izpe.com/icon.jpg'
+      }
+    },
+    'datePublished': '2026-01-01T00:00:00Z',
+    'dateModified': '2026-07-09T00:00:00Z',
+    'mainEntityOfPage': 'https://izpe.com/free-energy-myth'
+  };
+
   return (
     <>
       <script
@@ -76,6 +101,10 @@ export default function FreeEnergyMythPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
       />
 
       <div 
@@ -113,6 +142,15 @@ export default function FreeEnergyMythPage() {
             }`}>
               We separate real, Measurable quantum vacuum phenomena from internet overunity pseudoscience claims with objective facts.
             </p>
+
+            <div className="mt-5 flex justify-center">
+              <SocialShare 
+                title="Skepticism and Physics: The 'Free Energy' Myth"
+                description="Why zero-point ground state energy cannot perform net thermodynamic work. Deconstructing overunity perpetual claims using consensus physics."
+                align="center"
+                size="sm"
+              />
+            </div>
 
             <div 
               id="thermodynamics-whiteboard"

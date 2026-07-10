@@ -23,6 +23,7 @@ import {
 import { cn } from '@/lib/utils';
 import ZpeLogo from './ZpeLogo';
 import { useTheme } from './ThemeContext';
+import SearchBar from './SearchBar';
 
 interface MegaMenuItem {
   label: string;
@@ -183,24 +184,27 @@ export default function Navbar() {
             className="flex items-center space-x-2 group focus:outline-none"
             aria-label="IZPE Home"
           >
-            <div className="relative flex items-center justify-center w-9 h-9 rounded-lg bg-gradient-to-br from-[#4FD1C5] to-[#B794F6] p-[1.5px] transition-transform duration-300 group-hover:scale-105">
-              <div className="flex items-center justify-center w-full h-full bg-[#0A0E17] rounded-[7px] p-1">
+            <div className="relative flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-[#4FD1C5] to-[#B794F6] p-[1.5px] transition-transform duration-300 group-hover:scale-105 shadow-md">
+              <div className={cn(
+                "flex items-center justify-center w-full h-full rounded-[10px] p-1.5 transition-colors",
+                isMounted && theme === 'light' ? 'bg-white/95' : 'bg-[#0E0D0C]/95'
+              )}>
                 <ZpeLogo className="w-full h-full" />
               </div>
             </div>
-            <div className="flex flex-col">
+            <div className="flex flex-col pl-0.5">
               <span className={cn(
-                "font-sans font-bold text-xl tracking-wider transition-colors duration-200",
+                "font-sans font-bold text-xl tracking-widest transition-colors duration-200 flex items-center gap-0.5",
                 themeClass.textPrimary,
                 "group-hover:text-opacity-80"
               )} style={{ color: isMounted ? undefined : 'white' }}>
-                IZPE
+                IZPE<span className="text-[9px] font-sans font-light tracking-normal opacity-70 align-top relative -top-1.5">™</span>
               </span>
               <span 
-                className="text-[9px] font-mono tracking-widest uppercase -mt-1 leading-none transition-colors"
-                style={{ color: isMounted ? accentClass.primary : '#B794F6' }}
+                className="text-[8px] font-mono tracking-[0.2em] uppercase -mt-1.5 leading-none transition-colors font-bold"
+                style={{ color: isMounted ? accentClass.primary : '#4FD1C5' }}
               >
-                Zero Point
+                Quantum Lab
               </span>
             </div>
           </Link>
@@ -438,6 +442,11 @@ export default function Navbar() {
               </Link>
             </nav>
 
+            {/* Search Bar */}
+            <div className="flex items-center ml-2 xl:ml-4 shrink-0">
+              <SearchBar />
+            </div>
+
             {/* Separator */}
             <div className="h-5 w-[1px] bg-slate-300 dark:bg-white/10" />
 
@@ -459,7 +468,9 @@ export default function Navbar() {
           </div>
 
           {/* Mobile Right Controllers (Get Involved & Hamburger Combo) */}
-          <div className="flex md:hidden items-center space-x-3">
+          <div className="flex md:hidden items-center space-x-2">
+            <SearchBar triggerClassName="w-10 h-10 p-0 flex items-center justify-center [&>span]:hidden [&>kbd]:hidden focus:ring-1 shrink-0 rounded-lg" />
+
             <Link
               href="/get-involved"
               className={cn(
@@ -505,6 +516,10 @@ export default function Navbar() {
       >
         <div className="px-4 space-y-6 pb-6">
           
+          <div className="pt-2">
+            <SearchBar triggerClassName="w-full text-left" />
+          </div>
+
           <div className="space-y-1">
             <Link
               href="/"

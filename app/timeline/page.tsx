@@ -1,5 +1,10 @@
 import type { Metadata } from 'next';
-import TimelinePageClient from './TimelinePageClient';
+import dynamic from 'next/dynamic';
+import { TimelineSkeleton } from '@/components/SkeletonLoader';
+
+const TimelinePageClient = dynamic(() => import('./TimelinePageClient'), {
+  loading: () => <TimelineSkeleton />,
+});
 
 export const metadata: Metadata = {
   title: 'Historical Timeline of Zero-Point Energy',

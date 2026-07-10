@@ -7,6 +7,7 @@ import { ArrowUp, Github, Globe, BookOpen, ShieldAlert, ExternalLink } from 'luc
 import ZpeLogo from './ZpeLogo';
 import { useTheme } from './ThemeContext';
 import { cn } from '@/lib/utils';
+import SocialShare from './SocialShare';
 
 export default function Footer() {
   const [isVisible, setIsVisible] = React.useState(false);
@@ -45,22 +46,28 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-8 pb-8">
           {/* Brand Column (Spans 4) */}
           <div className="md:col-span-4 space-y-4">
-            <Link href="/" className="flex items-center space-x-2 group">
+            <Link href="/" className="flex items-center space-x-2 group.">
               <div 
-                className="flex items-center justify-center w-8 h-8 rounded-lg p-1 transition-colors"
+                className="flex items-center justify-center w-10 h-10 rounded-xl p-1.5 transition-all duration-300 group-hover:scale-105"
                 style={{ 
                   backgroundColor: isMounted ? `${accentClass.primary}15` : 'rgba(79, 209, 197, 0.1)',
-                  border: `1px solid ${isMounted ? `${accentClass.primary}30` : 'rgba(79, 209, 197, 0.2)'}`
+                  border: `1px solid ${isMounted ? `${accentClass.primary}30` : 'rgba(79, 209, 197, 0.2)'}`,
+                  boxShadow: isMounted ? `0 0 15px ${accentClass.primary}10` : 'none'
                 }}
               >
                 <ZpeLogo className="w-full h-full" />
               </div>
-              <span className={cn(
-                "font-sans font-bold text-lg tracking-wider transition-colors",
-                themeClass.textPrimary
-              )}>
-                IZPE
-              </span>
+              <div className="flex flex-col">
+                <span className={cn(
+                  "font-sans font-bold text-lg tracking-widest transition-colors duration-200 flex items-center gap-0.5",
+                  themeClass.textPrimary
+                )}>
+                  IZPE<span className="text-[8px] font-sans font-light tracking-normal opacity-60 align-top relative -top-1">™</span>
+                </span>
+                <span className="text-[7.5px] font-mono tracking-widest uppercase -mt-1 opacity-60 leading-none">
+                  Quantum Laboratory
+                </span>
+              </div>
             </Link>
             <p className={cn(
               "text-xs leading-relaxed font-sans transition-colors",
@@ -112,6 +119,10 @@ export default function Footer() {
               >
                 <BookOpen className="w-4 h-4" />
               </a>
+            </div>
+            
+            <div className="pt-4 border-t border-dashed border-slate-300/20 dark:border-white/5">
+              <SocialShare size="sm" align="left" />
             </div>
           </div>
 
@@ -425,16 +436,60 @@ export default function Footer() {
               </span>
               
               <div className="relative shrink-0">
-                <div className="relative flex items-center justify-center bg-white p-0.5 rounded-full ring-1 ring-slate-200/80 dark:ring-white/10 shrink-0 shadow-sm w-[32px] h-[32px] transition-all duration-300">
-                  <Image 
-                    src="https://media.licdn.com/dms/image/v2/D4E0BAQG8HakZjfsXQA/company-logo_100_100/B4EZVJCAEKGgAQ-/0/1740687016580/evuresidential_logo?e=1783555200&v=beta&t=aYrZbzaKroDRzaGPGvR1tX0ux-sG8f2BMfqLVXwLOew"
-                    alt="EVU Logo"
-                    width={24}
-                    height={24}
-                    className="rounded-full object-contain shrink-0"
-                    unoptimized
-                    referrerPolicy="no-referrer"
-                  />
+                <div className="relative flex items-center justify-center bg-slate-950 p-[1px] rounded-full ring-1 ring-slate-200/80 dark:ring-white/10 shrink-0 shadow-sm w-[32px] h-[32px] transition-all duration-300 overflow-hidden">
+                  <svg
+                    viewBox="0 0 100 100"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    className="w-full h-full rounded-full transition-transform duration-300 group-hover/evu:scale-105"
+                    aria-hidden="true"
+                  >
+                    <circle cx="50" cy="50" r="48" fill="#070B14" />
+                    <circle cx="50" cy="50" r="44" stroke="#4FD1C5" strokeWidth="0.5" strokeDasharray="2 2" className="opacity-35" />
+                    <circle cx="50" cy="50" r="41" stroke="#4FD1C5" strokeWidth="0.5" strokeDasharray="1 3" className="opacity-25" />
+                    
+                    {/* Measurement graduation ticks */}
+                    {[0, 45, 90, 135, 180, 225, 270, 315].map((angle) => {
+                      const rad = (angle * Math.PI) / 180;
+                      const x1 = parseFloat((50 + 41 * Math.cos(rad)).toFixed(5));
+                      const y1 = parseFloat((50 + 41 * Math.sin(rad)).toFixed(5));
+                      const x2 = parseFloat((50 + 44 * Math.cos(rad)).toFixed(5));
+                      const y2 = parseFloat((50 + 44 * Math.sin(rad)).toFixed(5));
+                      return (
+                        <line
+                          key={angle}
+                          x1={x1}
+                          y1={y1}
+                          x2={x2}
+                          y2={y2}
+                          stroke="#4FD1C5"
+                          strokeWidth="0.75"
+                          className="opacity-40"
+                        />
+                      );
+                    })}
+                    <path
+                      d="M 23 38 H 36 M 23 50 H 32 M 23 62 H 36 M 23 38 V 62"
+                      stroke="#4FD1C5"
+                      strokeWidth="5.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                    <path
+                      d="M 43 38 L 51 62 L 59 38"
+                      stroke="#FFFFFF"
+                      strokeWidth="5.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                    <path
+                      d="M 66 38 V 52 C 66 59, 77 59, 77 52 V 38"
+                      stroke="#B794F6"
+                      strokeWidth="5.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
                 </div>
               </div>
 

@@ -3,7 +3,25 @@
 import * as React from 'react';
 import Link from 'next/link';
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
-import { Sparkles, HelpCircle, Activity, ShieldAlert, ChevronRight } from 'lucide-react';
+import { 
+  Sparkles, 
+  HelpCircle, 
+  Activity, 
+  ShieldAlert, 
+  ChevronRight,
+  Sun,
+  Atom,
+  Thermometer,
+  Wind,
+  Zap,
+  Move,
+  Globe,
+  Waves,
+  Flame,
+  Volume2,
+  Droplets,
+  Compass
+} from 'lucide-react';
 import { useTheme } from '@/components/ThemeContext';
 import ZpeLogo from '@/components/ZpeLogo';
 import HeroQuantumField from '@/components/HeroQuantumField';
@@ -170,11 +188,13 @@ export default function HomePage() {
                   <div 
                     className={`inline-flex items-center space-x-2 px-3 py-1.5 rounded-md text-[11px] font-mono tracking-wider mb-8 border transition-all duration-300 ${
                       theme === 'light'
-                        ? 'bg-slate-100/85 border-slate-300 text-slate-700 font-semibold'
-                        : 'bg-white/[0.02] border-white/[0.05] text-[#ECE8E2]/85'
+                        ? 'bg-slate-100/85 border-slate-300 text-slate-700 font-semibold shadow-sm'
+                        : 'bg-white/[0.02] border-white/[0.05] text-[#ECE8E2]/85 shadow-md'
                     }`}
                   >
-                    <span className="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0" />
+                    <div className="w-4 h-4 text-amber-500 shrink-0">
+                      <ZpeLogo className="w-full h-full" />
+                    </div>
                     <span className="uppercase tracking-widest font-bold">Consensus Quantum Vacuum & Field Mechanics</span>
                   </div>
                   
@@ -514,6 +534,106 @@ export default function HomePage() {
           </div>
         </section>
 
+        {/* SECTION 2.5: CANONICAL COMPARATIVE PHYSICS DIRECTORY */}
+        <section 
+          id="comparative-directory"
+          className={`relative py-24 z-10 transition-colors duration-300 ${
+            theme === 'light' ? 'bg-white' : 'bg-[#0E0C0A]'
+          }`}
+        >
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-col md:flex-row items-start md:items-end justify-between mb-12 gap-4">
+              <div className="max-w-2xl">
+                <span className="text-xs font-mono font-bold text-amber-600 dark:text-amber-400 uppercase tracking-widest bg-amber-500/10 px-3 py-1 rounded-full inline-block mb-3">
+                  Academic Comparisons
+                </span>
+                <h2 className={`text-3xl sm:text-4xl font-sans font-bold tracking-tight ${
+                  isMounted ? themeClass.textPrimary : 'text-[#1C1613]'
+                }`}>
+                  ZPE vs Standard Energy Vectors
+                </h2>
+                <p className={`text-sm mt-3 leading-relaxed ${isMounted ? themeClass.textMuted : 'text-[#504A45]'}`}>
+                  How does Zero-Point Energy stack up against traditional power generators? Discover the mathematical formulas, physical carriers, and thermodynamic boundaries across 11 core energy sectors.
+                </p>
+              </div>
+              <div>
+                <Link
+                  href="/energy-comparisons"
+                  className="inline-flex items-center space-x-1 text-xs font-mono font-bold uppercase tracking-widest text-[#4FD1C5] hover:text-[#B794F6] transition-colors"
+                >
+                  <span>View Comparisons Index</span>
+                  <ChevronRight className="w-4 h-4" />
+                </Link>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+              {[
+                { id: 'solar', name: 'Solar', formula: 'E = hν', icon: Sun },
+                { id: 'nuclear', name: 'Nuclear', formula: 'E = Δmc²', icon: Atom },
+                { id: 'thermal', name: 'Thermal', formula: 'E = ³/₂ k_B T', icon: Thermometer },
+                { id: 'wind', name: 'Wind', formula: 'P = ¹/₂ ρ A v³', icon: Wind },
+                { id: 'chemical', name: 'Chemical', formula: 'ΔH = ΣE_b - ΣE_f', icon: Zap },
+                { id: 'kinetic', name: 'Kinetic', formula: 'E_k = ¹/₂ mv²', icon: Move },
+                { id: 'gravitational', name: 'Gravitational', formula: 'E_p = mgh', icon: Globe },
+                { id: 'geothermal', name: 'Geothermal', formula: 'Q = m c ΔT', icon: Thermometer },
+                { id: 'hydroelectric', name: 'Hydroelectric', formula: 'P = ηρgQh', icon: Droplets },
+                { id: 'fusion', name: 'Fusion', formula: 'E_f = Δm c²', icon: Flame },
+                { id: 'sound', name: 'Acoustic', formula: 'I = p² / (ρ v_s)', icon: Volume2 },
+              ].map((item) => {
+                const IconComp = item.icon;
+                return (
+                  <Link
+                    key={item.id}
+                    href={`/energy-comparisons/${item.id}`}
+                    className={`group p-4 rounded-xl border transition-all flex flex-col justify-between h-[150px] ${
+                      theme === 'light'
+                        ? 'bg-slate-50 border-slate-300/40 hover:bg-white hover:shadow-md'
+                        : 'bg-[#181614] border-white/[0.04] hover:bg-white/[0.01] hover:shadow-xl'
+                    }`}
+                  >
+                    <div className="flex justify-between items-start">
+                      <div className="p-2 rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400 group-hover:bg-[#B794F6]/15 group-hover:text-[#B794F6] transition-colors">
+                        <IconComp className="w-4 h-4" />
+                      </div>
+                    </div>
+                    <div>
+                      <h4 className={`text-sm font-sans font-bold group-hover:text-[#4FD1C5] transition-colors ${
+                        isMounted ? themeClass.textPrimary : 'text-[#1C1613]'
+                      }`}>
+                        {item.name}
+                      </h4>
+                      <div className="font-mono text-[9px] opacity-50 mt-1 truncate">
+                        {item.formula}
+                      </div>
+                    </div>
+                  </Link>
+                );
+              })}
+
+              {/* Extra Lexicon of I Block */}
+              <Link
+                href="/interpretations-of-i"
+                className={`p-4 rounded-xl border transition-all flex flex-col justify-between h-[150px] col-span-2 sm:col-span-1 border-[#B794F6]/20 bg-[#B794F6]/5 hover:bg-[#B794F6]/10`}
+              >
+                <div className="flex justify-between items-start">
+                  <div className="p-2 rounded-lg bg-[#B794F6]/25 text-[#B794F6]">
+                    <Compass className="w-4 h-4" />
+                  </div>
+                </div>
+                <div>
+                  <h4 className="text-sm font-sans font-bold text-[#B794F6]">
+                    What is the &quot;I&quot;?
+                  </h4>
+                  <div className="font-mono text-[9px] text-[#B794F6]/75 mt-1">
+                    6 Vacuum Lexicons
+                  </div>
+                </div>
+              </Link>
+            </div>
+          </div>
+        </section>
+
         {/* SECTION 3: THREE-CARD CORNERSTONE SECTION */}
         <section 
           ref={section3Ref}
@@ -648,8 +768,13 @@ export default function HomePage() {
           className={`relative py-24 z-10 border-t transition-colors ${isMounted ? themeClass.border : 'border-slate-300/40'}`}
         >
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative text-center">
-            <div className="w-10 h-10 mx-auto mb-6 text-amber-600 dark:text-amber-400">
-              <ZpeLogo className="w-full h-full opacity-90" />
+            <div className="w-12 h-12 mx-auto mb-4 text-[#4FD1C5] relative flex items-center justify-center">
+              {/* Pulsing vacuum wave indicator */}
+              <div className="absolute inset-0 rounded-full border border-[#4FD1C5]/30 animate-ping opacity-25" />
+              <ZpeLogo className="w-full h-full" />
+            </div>
+            <div className="text-[10px] font-mono tracking-[0.25em] uppercase text-amber-600 dark:text-amber-400 mb-2 font-bold">
+              IZPE VERIFIED MECHANICAL COGNITION
             </div>
             <h2 className={`text-2xl sm:text-3xl font-sans font-bold tracking-tight mb-4 ${isMounted ? themeClass.textPrimary : 'text-[#1C1613]'}`}>
               New to Quantum Particle Mechanics?

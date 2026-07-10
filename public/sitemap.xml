@@ -5,6 +5,7 @@
   <url><loc>https://www.izpe.com/what-is-zpe</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://www.izpe.com/casimir-effect</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://www.izpe.com/free-energy-myth</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.izpe.com/interpretations-of-i</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://www.izpe.com/applications</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.izpe.com/glossary</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.izpe.com/timeline</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
@@ -21,4 +22,9 @@
   <url><loc>https://www.izpe.com/energy-comparisons/wind</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.izpe.com/energy-comparisons/chemical</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.izpe.com/energy-comparisons/kinetic</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.izpe.com/energy-comparisons/gravitational</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.izpe.com/energy-comparisons/geothermal</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.izpe.com/energy-comparisons/hydroelectric</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.izpe.com/energy-comparisons/fusion</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.izpe.com/energy-comparisons/sound</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>

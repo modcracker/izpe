@@ -11,8 +11,9 @@ import { useTheme } from '@/components/ThemeContext';
 import Link from 'next/link';
 import AmbientBackground from '@/components/AmbientBackground';
 import SafeImage from '@/components/SafeImage';
+import ZpeLogo from '@/components/ZpeLogo';
 
-interface Article {
+export interface Article {
   id: number;
   title: string;
   category: 'Foundations' | 'History' | 'Propulsion' | 'Myths' | 'Experiments';
@@ -23,7 +24,7 @@ interface Article {
   realityCheck?: string;
 }
 
-const MASTER_ARTICLES: Article[] = [
+export const MASTER_ARTICLES: Article[] = [
   // FOUNDATIONS (1 - 20)
   {
     id: 1,
@@ -935,10 +936,13 @@ export default function ScienceArchive() {
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Back to home</span>
             </Link>
-            <h1 className={`text-3xl sm:text-4xl font-sans font-bold tracking-tight mb-1 ${
+            <h1 className={`text-3xl sm:text-4xl font-sans font-bold tracking-tight mb-1 flex items-center gap-2.5 ${
               isMounted ? themeClass.textPrimary : 'text-[#1C1613]'
             }`}>
-              Quantum Field Archive
+              <div className="w-8 h-8 text-[#4FD1C5] shrink-0">
+                <ZpeLogo className="w-full h-full" />
+              </div>
+              <span>Quantum Field Archive</span>
             </h1>
             <p className={`text-xs sm:text-sm mt-1 max-w-2xl font-sans leading-relaxed ${
               isMounted ? themeClass.textMuted : 'text-slate-500'
