@@ -197,7 +197,7 @@ export default function ZpeLogo({ className = 'w-6 h-6' }: { className?: string 
           stroke={primaryColor}
           strokeWidth="3.2"
           strokeLinecap="round"
-          className="mix-blend-difference"
+          style={{ filter: 'url(#logo-quantum-glow)' }}
         />
       </g>
 

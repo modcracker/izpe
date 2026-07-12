@@ -1,56 +1,85 @@
-import type { Metadata } from 'next';
-import { Inter, JetBrains_Mono } from 'next/font/google';
-import './globals.css';
-import Navbar from '@/components/Navbar';
-import Footer from '@/components/Footer';
-import { ThemeProvider } from '@/components/ThemeContext';
-import ThemeLayout from '@/components/ThemeLayout';
+import { Inter, Space_Grotesk, JetBrains_Mono } from "next/font/google";
+import "./globals.css";
+import { ThemeProvider } from "@/components/ThemeContext";
+import type { Metadata } from "next";
 
 const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-sans',
-  display: 'swap',
+  subsets: ["latin"],
+  variable: "--font-sans",
+});
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-display",
 });
 
 const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  variable: '--font-mono',
-  display: 'swap',
+  subsets: ["latin"],
+  variable: "--font-mono",
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://www.izpe.com'),
-  title: {
-    template: '%s | IZPE - Interactive Zero Point Energy',
-    default: 'IZPE - Interactive Zero Point Energy | Quantum Vacuum Science',
+  title: "IZPE | Institute for Zero-Point Energy",
+  description: "The official academic database of the Institute for Zero-Point Energy (IZPE). Explore the physics of quantum vacuum fluctuations, the Casimir Effect, and the scientific realities behind zero-point energy claims.",
+  keywords: [
+    "Zero-Point Energy",
+    "ZPE",
+    "IZPE",
+    "Quantum Vacuum Fluctuations",
+    "Casimir Effect",
+    "Quantum Electrodynamics",
+    "Alternative Energy Physics",
+    "Thermodynamics",
+    "Quantum Field Theory",
+    "Academic Energy Vetting"
+  ],
+  authors: [{ name: "Institute for Zero-Point Energy (IZPE)", url: "https://izpe.com" }],
+  creator: "Institute for Zero-Point Energy (IZPE)",
+  publisher: "Institute for Zero-Point Energy (IZPE)",
+  metadataBase: new URL("https://izpe.com"),
+  alternates: {
+    canonical: "/",
   },
-  description: 'An interactive science portal exploring quantum zero-point energy, vacuum fluctuations, the Casimir effect, and scientifically debunking overunity free-energy myths.',
   icons: {
-    icon: '/icon.jpg',
-    shortcut: '/icon.jpg',
-    apple: '/icon.jpg',
+    icon: [
+      { url: "/favicon-quantum.jpg", type: "image/jpeg" }
+    ],
+    shortcut: "/favicon-quantum.jpg",
+    apple: "/favicon-quantum.jpg"
   },
   openGraph: {
-    type: 'website',
-    locale: 'en_US',
-    url: 'https://izpe.com',
-    siteName: 'IZPE',
-    title: 'IZPE - Interactive Zero Point Energy',
-    description: 'An interactive science portal exploring quantum zero-point energy, vacuum fluctuations, the Casimir effect, and scientifically debunking overunity free-energy myths.',
+    title: "IZPE | Institute for Zero-Point Energy",
+    description: "The official educational resource of the Institute for Zero-Point Energy (IZPE). Explore real quantum vacuum fluctuations, Casimir force calculations, and rigorous scientific vetting of free-energy myths.",
+    url: "https://izpe.com",
+    siteName: "IZPE Portal",
     images: [
       {
-        url: '/og-image.jpg',
+        url: "/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: 'IZPE - Understanding the energy of empty space',
+        alt: "IZPE - Institute for Zero-Point Energy Quantum Field Analysis",
       },
     ],
+    locale: "en_US",
+    type: "website",
   },
   twitter: {
-    card: 'summary_large_image',
-    title: 'IZPE - Interactive Zero Point Energy',
-    description: 'Explore quantum vacuum energy interactive models and learn why overunity devices are a thermodynamic impossibility.',
-    images: ['/og-image.jpg'],
+    card: "summary_large_image",
+    title: "IZPE | Institute for Zero-Point Energy",
+    description: "Discover the physical constants, vacuum mechanics, and academic research behind quantum field dynamics with the Institute for Zero-Point Energy (IZPE).",
+    images: ["/og-image.jpg"],
+    creator: "@izpe_org",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
   },
 };
 
@@ -60,30 +89,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable} scroll-smooth`}>
-      <body suppressHydrationWarning>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              '@context': 'https://schema.org',
-              '@type': 'WebSite',
-              'name': 'IZPE',
-              'alternateName': 'Interactive Zero Point Energy',
-              'url': 'https://izpe.com',
-              'description': 'An interactive science portal exploring quantum zero-point energy, vacuum fluctuations, the Casimir effect, and scientifically debunking overunity free-energy myths.',
-              'inLanguage': 'en-US'
-            }),
-          }}
-        />
+    <html
+      lang="en"
+      className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} dark`}
+      style={{ colorScheme: "dark" }}
+    >
+      <body className="bg-slate-950 text-slate-100 min-h-screen antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
         <ThemeProvider>
-          <ThemeLayout>
-            <Navbar />
-            <main className="flex-grow flex flex-col">
-              {children}
-            </main>
-            <Footer />
-          </ThemeLayout>
+          {children}
         </ThemeProvider>
       </body>
     </html>

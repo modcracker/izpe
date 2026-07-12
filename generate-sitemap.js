@@ -1,7 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const baseUrl = 'https://izpe.com';
+const baseUrl = 'https://www.izpe.com';
 const currentDate = new Date().toISOString().split('T')[0];
 
 const corePages = [

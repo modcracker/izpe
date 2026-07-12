@@ -1,7 +1,7 @@
 import { MetadataRoute } from 'next';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://izpe.com';
+  const baseUrl = 'https://www.izpe.com';
   const currentDate = new Date();
 
   // Core main pages of the portal

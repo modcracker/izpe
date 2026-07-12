@@ -1,6 +1,8 @@
 {
-  "name": "IZPE - Interactive Zero Point Energy",
-  "description": "An interactive, educational website explaining zero-point energy, quantum vacuum fluctuations, the Casimir effect, and debunking free energy pseudoscience.",
+  "name": "Zero Point Energy Portal",
+  "description": "An educational platform exploring Zero Point Energy (ZPE), the Casimir Effect, quantum vacuum fluctuations, and the free-energy myth with interactive visualizations and historical timelines.",
   "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }

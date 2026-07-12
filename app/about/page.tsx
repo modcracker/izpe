@@ -1,33 +1,17 @@
-import type { Metadata } from 'next';
-import AboutPageClient from './AboutPageClient';
+"use client";
 
-export const metadata: Metadata = {
-  title: 'About the IZPE Project',
-  description: 'An independent, non-commercial science communication initiative dedicated to quantum vacuum physics transparency and established thermodynamic consensus.',
-  alternates: {
-    canonical: '/about',
-  },
-  keywords: [
-    'About IZPE',
-    'Independent science communication',
-    'quantum field theory education',
-    'academic honesty physics',
-    'debunking overunity',
-    'energy conservation education'
-  ],
-  openGraph: {
-    title: 'About the IZPE Project: Editorial Mission',
-    description: 'An independent, non-commercial educational resource dedicated to physics clarity and scientific transparency.',
-    url: 'https://izpe.com/about',
-    type: 'article',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'About the IZPE Project',
-    description: 'Learn about our educational goals: explaining exciting quantum physics accurately while maintaining strict scientific consensus.',
-  }
-};
+import dynamic from 'next/dynamic';
+
+const HomePageClient = dynamic(() => import('../HomePageClient'), {
+  ssr: false,
+  loading: () => (
+    <div className="min-h-screen bg-slate-950 flex flex-col items-center justify-center text-slate-400 font-sans gap-4">
+      <div className="w-12 h-12 border-4 border-cyan-500/30 border-t-cyan-400 rounded-full animate-spin"></div>
+      <div className="text-sm font-mono tracking-wider text-cyan-400">LOADING QUANTUM FIELD DATA...</div>
+    </div>
+  ),
+});
 
 export default function Page() {
-  return <AboutPageClient />;
+  return <HomePageClient initialSection='about' />;
 }

@@ -1,34 +1,17 @@
-import type { Metadata } from 'next';
-import FaqPageClient from './FaqPageClient';
+"use client";
 
-export const metadata: Metadata = {
-  title: 'Frequently Asked Questions (FAQ)',
-  description: 'Uncover objective, scientifically accurate answers to common queries regarding quantum thermodynamics, overunity theories, dark energy, and the Casimir effect.',
-  alternates: {
-    canonical: '/faq',
-  },
-  keywords: [
-    'Zero-point energy FAQ',
-    'NASA breakthrough propulsion physics',
-    'Is ZPE dark energy',
-    'Why is overunity impossible',
-    'Casimir effect clean energy myth',
-    'quantum vacuum fluctuations FAQ',
-    'thermodynamic physical laws'
-  ],
-  openGraph: {
-    title: 'Zero-Point Energy FAQ — Physics & Truths',
-    description: 'Find objective answers to common queries regarding quantum thermodynamics and overunity free energy claims.',
-    url: 'https://izpe.com/faq',
-    type: 'article',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'IZPE - Frequently Asked Questions',
-    description: 'Uncover peer-reviewed answers to common questions on quantum vacuum mechanics and overunity assertions.',
-  }
-};
+import dynamic from 'next/dynamic';
+
+const HomePageClient = dynamic(() => import('../HomePageClient'), {
+  ssr: false,
+  loading: () => (
+    <div className="min-h-screen bg-slate-950 flex flex-col items-center justify-center text-slate-400 font-sans gap-4">
+      <div className="w-12 h-12 border-4 border-cyan-500/30 border-t-cyan-400 rounded-full animate-spin"></div>
+      <div className="text-sm font-mono tracking-wider text-cyan-400">LOADING QUANTUM FIELD DATA...</div>
+    </div>
+  ),
+});
 
 export default function Page() {
-  return <FaqPageClient />;
+  return <HomePageClient initialSection='faq' />;
 }

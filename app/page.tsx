@@ -1,35 +1,19 @@
-import type { Metadata } from 'next';
-import HomePageClient from './HomePageClient';
+"use client";
 
-export const metadata: Metadata = {
-  title: 'IZPE - Interactive Zero Point Energy | Quantum Vacuum Science',
-  description: 'An interactive science portal exploring quantum zero-point energy, vacuum fluctuations, the Casimir effect, and scientifically debunking overunity free-energy myths.',
-  alternates: {
-    canonical: '/',
-  },
-  keywords: [
-    'Zero-point energy',
-    'quantum vacuum science',
-    'Casimir effect',
-    'vacuum fluctuations',
-    'Heisenberg uncertainty principle',
-    'free energy debunked',
-    'overunity myth',
-    'subatomic quantum mechanics'
-  ],
-  openGraph: {
-    title: 'IZPE - Interactive Zero Point Energy',
-    description: 'An interactive science portal exploring quantum zero-point energy, vacuum fluctuations, the Casimir effect, and scientifically debunking overunity free-energy myths.',
-    url: 'https://izpe.com',
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'IZPE - Quantum Vacuum Science',
-    description: 'Discover why zero-point energy exists, how the Casimir effect is measured, and why overunity claims violate thermodynamic laws.',
-  }
-};
+import dynamic from "next/dynamic";
+
+const HomePageClient = dynamic(() => import("./HomePageClient"), {
+  ssr: false,
+  loading: () => (
+    <div className="min-h-screen bg-slate-950 flex flex-col items-center justify-center text-slate-400 font-sans gap-4">
+      <div className="w-12 h-12 border-4 border-cyan-500/30 border-t-cyan-400 rounded-full animate-spin"></div>
+      <div className="text-sm font-mono tracking-wider text-cyan-400">LOADING QUANTUM FIELD DATA...</div>
+    </div>
+  ),
+});
 
 export default function Page() {
   return <HomePageClient />;
 }
+
+
